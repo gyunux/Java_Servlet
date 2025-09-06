@@ -1,12 +1,17 @@
 package com.nhnacademy.hello;
 
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.logging.Logger;
 
 public class HelloServlet extends HttpServlet {
+    private static Logger log = Logger.getLogger(HelloServlet.class.getName());
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp){
         resp.setCharacterEncoding("utf-8");
@@ -24,5 +29,23 @@ public class HelloServlet extends HttpServlet {
         } catch(IOException e){
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public void init(ServletConfig config) throws ServletException{
+        log.info("before init!");
+        super.init(config);
+    }
+
+    @Override
+    protected void service(HttpServletRequest req,HttpServletResponse resp) throws ServletException, IOException {
+        log.info("before service!");
+        super.service(req,resp);
+    }
+
+    @Override
+    public void destroy(){
+        log.info("before destroy!");
+        super.destroy();
     }
 }
