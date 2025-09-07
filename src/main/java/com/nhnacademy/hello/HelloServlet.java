@@ -18,6 +18,7 @@ public class HelloServlet extends HttpServlet {
         resp.setCharacterEncoding("utf-8");
         String title = getServletConfig().getInitParameter("title");
         String name = getServletConfig().getInitParameter("name");
+        String url = getServletContext().getInitParameter("url");
 
         if(Objects.isNull(title)){
             title = "Mr.";
@@ -35,6 +36,7 @@ public class HelloServlet extends HttpServlet {
             writer.println("<h1>hello servlet!</h1>");
             writer.println("<h1>안녕 서블릿!</h1>");
             writer.println(String.format("<h1>Hello, %s %s</h1>",title,name));
+            writer.printf("url:%s\n",url);
             writer.println("</body>");
             writer.println("</html>");
         } catch(IOException e){

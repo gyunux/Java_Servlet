@@ -5,6 +5,11 @@
          metadata-complete="false"
          version="5.0">
 
+    <context-param>
+        <param-name>url</param-name>
+        <param-value>https://nhnacademy.com/</param-value>
+    </context-param>
+
     <servlet>
         <servlet-name>helloServlet</servlet-name>
         <servlet-class>com.nhnacademy.hello.HelloServlet</servlet-class>
