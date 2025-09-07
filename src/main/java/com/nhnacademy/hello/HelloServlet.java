@@ -18,7 +18,7 @@ public class HelloServlet extends HttpServlet {
         CounterUtils.increaseCounter(getServletContext());
         resp.setCharacterEncoding("utf-8");
         String title = getServletConfig().getInitParameter("title");
-        String name = getServletConfig().getInitParameter("name");
+        String name = req.getParameter("userId");
         String url = getServletContext().getInitParameter("url");
 
         if(Objects.isNull(title)){
