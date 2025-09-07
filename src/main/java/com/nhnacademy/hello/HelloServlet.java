@@ -1,5 +1,6 @@
 package com.nhnacademy.hello;
 
+import com.nhnacademy.CounterUtils;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -12,9 +13,9 @@ import java.util.logging.Logger;
 
 public class HelloServlet extends HttpServlet {
     private static Logger log = Logger.getLogger(HelloServlet.class.getName());
-
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp){
+        CounterUtils.increaseCounter(getServletContext());
         resp.setCharacterEncoding("utf-8");
         String title = getServletConfig().getInitParameter("title");
         String name = getServletConfig().getInitParameter("name");
@@ -36,6 +37,7 @@ public class HelloServlet extends HttpServlet {
             writer.println("<h1>hello servlet!</h1>");
             writer.println("<h1>안녕 서블릿!</h1>");
             writer.println(String.format("<h1>Hello, %s %s</h1>",title,name));
+            writer.println(String.format("<h1> counter : %s</h1>",getServletContext().getAttribute("counter")));
             writer.printf("url:%s\n",url);
             writer.println("</body>");
             writer.println("</html>");

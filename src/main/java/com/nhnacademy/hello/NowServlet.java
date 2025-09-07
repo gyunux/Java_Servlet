@@ -1,5 +1,6 @@
 package com.nhnacademy.hello;
 
+import com.nhnacademy.CounterUtils;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -18,7 +19,7 @@ public class NowServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp){
         resp.setCharacterEncoding("UTF-8");
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-
+        CounterUtils.increaseCounter(getServletContext());
         LocalDateTime localDateTime = LocalDateTime.now();
         String nowDateTimeString = localDateTime.format(dateTimeFormatter);
 
@@ -31,6 +32,7 @@ public class NowServlet extends HttpServlet {
             writer.println("<body>");
             writer.println("<h1>현재 시간</h1>");
             writer.println("<h1>"+nowDateTimeString+"</h1>");
+            writer.println(String.format("<h1> counter : %s</h1>",getServletContext().getAttribute("counter")));
             writer.println("</body>");
             writer.println("</html>");
         } catch (IOException e) {

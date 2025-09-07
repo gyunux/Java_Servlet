@@ -1,5 +1,6 @@
 package com.nhnacademy.hello;
 
+import com.nhnacademy.CounterUtils;
 import jakarta.servlet.Servlet;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
@@ -16,6 +17,7 @@ public class CounterServlet extends HttpServlet {
 
     @Override
     public void doGet(HttpServletRequest req, HttpServletResponse resp){
+        CounterUtils.increaseCounter(getServletContext());
         try(PrintWriter writer = resp.getWriter()){
             writer.println("<!DOCTYPE html>");
             writer.println("<html>");
@@ -23,18 +25,17 @@ public class CounterServlet extends HttpServlet {
             writer.println("<meta charset='utf-8'>");
             writer.println("</head>");
             writer.println("<body>");
-            writer.println("<h1>" + count);
+            writer.println(String.format("<h1> counter : %s</h1>",getServletContext().getAttribute("counter")));
             writer.println("</body>");
             writer.println("</html>");
         } catch(IOException e){
             log.info(e.getMessage());
         }
-        count++;
 
     }
-    @Override
-    public void init(ServletConfig config) throws ServletException{
-        super.init(config);
-        count = Integer.parseInt(config.getInitParameter("count"));
-    }
+//    @Override
+//    public void init(ServletConfig config) throws ServletException{
+//        super.init(config);
+//        count = Integer.parseInt(config.getInitParameter("count"));
+//    }
 }
