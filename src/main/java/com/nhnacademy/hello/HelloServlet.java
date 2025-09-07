@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.Objects;
 import java.util.logging.Logger;
 
 public class HelloServlet extends HttpServlet {
@@ -15,6 +16,15 @@ public class HelloServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp){
         resp.setCharacterEncoding("utf-8");
+        String title = getServletConfig().getInitParameter("title");
+        String name = getServletConfig().getInitParameter("name");
+
+        if(Objects.isNull(title)){
+            title = "Mr.";
+        }
+        if(Objects.isNull(name)){
+            name = "marco";
+        }
         try(PrintWriter writer = resp.getWriter()){
             writer.println("<!DOCTYPE html>");
             writer.println("<html>");
@@ -24,6 +34,7 @@ public class HelloServlet extends HttpServlet {
             writer.println("<body>");
             writer.println("<h1>hello servlet!</h1>");
             writer.println("<h1>안녕 서블릿!</h1>");
+            writer.println(String.format("<h1>Hello, %s %s</h1>",title,name));
             writer.println("</body>");
             writer.println("</html>");
         } catch(IOException e){
