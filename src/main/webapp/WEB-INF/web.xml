@@ -22,6 +22,7 @@
         <servlet-name>helloServlet</servlet-name>
         <url-pattern>/hello</url-pattern>
     </servlet-mapping>
+
     <servlet>
         <servlet-name>nowServlet</servlet-name>
         <servlet-class>com.nhnacademy.hello.NowServlet</servlet-class>
@@ -31,6 +32,7 @@
         <servlet-name>nowServlet</servlet-name>
         <url-pattern>/now</url-pattern>
     </servlet-mapping>
+
     <servlet>
         <servlet-name>beautifyServlet</servlet-name>
         <servlet-class>com.nhnacademy.hello.BeautifyServlet</servlet-class>
@@ -51,5 +53,19 @@
     <servlet-mapping>
         <servlet-name>multiServlet</servlet-name>
         <url-pattern>/multiple-choices</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>counterServlet</servlet-name>
+        <servlet-class>com.nhnacademy.hello.CounterServlet</servlet-class>
+        <init-param>
+            <param-name>count</param-name>
+            <param-value>100</param-value>
+        </init-param>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>counterServlet</servlet-name>
+        <url-pattern>/counter</url-pattern>
     </servlet-mapping>
 </web-app>
