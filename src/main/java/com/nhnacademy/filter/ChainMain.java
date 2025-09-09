@@ -17,6 +17,6 @@ public class ChainMain {
 
         System.out.println("Admin 요청");
         HttpRequest htp2 = new HttpRequest();
-        htp2.doRequest(myPageRequest);
+        htp2.doRequest(adminPageRequest);
     }
 }
