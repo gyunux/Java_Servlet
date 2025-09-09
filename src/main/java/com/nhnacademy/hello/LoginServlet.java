@@ -1,13 +1,16 @@
 package com.nhnacademy.hello;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.logging.Logger;
 
 public class LoginServlet extends HttpServlet {
+    private Logger log = Logger.getLogger(LoginServlet.class.getName());
     @Override
     public void doGet(HttpServletRequest req, HttpServletResponse resp)throws ServletException, IOException {
         HttpSession session = req.getSession(false);
@@ -33,7 +36,11 @@ public class LoginServlet extends HttpServlet {
             resp.sendRedirect("http://localhost:8080/login");
 
         } else {
-            resp.sendRedirect("http://localhost:8080/login.html");
+            //resp.sendRedirect("http://localhost:8080/login.html");
+            log.warning("아이디/패스워드가 일치하지 않습니다.");
+            RequestDispatcher rd = req.getRequestDispatcher("/login.html");
+            rd.forward(req,resp);
+            log.warning("id: " + reqId);
         }
     }
 }
