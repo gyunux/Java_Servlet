@@ -2,6 +2,7 @@ package com.nhnacademy.hello;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -16,6 +17,7 @@ import java.util.logging.Logger;
         maxRequestSize = 1024 * 1024 * 100,
         location = "/Users/chosun-nhn35/Documents/tmp"
 )
+@WebServlet(name="fileUploadServlet",urlPatterns = "/file/fileUpload")
 public class FileUploadServlet extends HttpServlet {
     private static final String CONTENT_DISPOSITION = "Content-Disposition";
     private static final String UPLOAD_DIR = "/Users/chosun-nhn35/Documents/tmp";

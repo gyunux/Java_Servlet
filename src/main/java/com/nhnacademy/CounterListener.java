@@ -3,6 +3,7 @@ package com.nhnacademy;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
+import jakarta.servlet.annotation.WebListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -14,6 +15,7 @@ import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.logging.Logger;
 
+@WebListener
 public class CounterListener implements ServletContextListener {
     private Logger log = Logger.getLogger(CounterListener.class.getName());
     @Override

@@ -4,17 +4,6 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
          metadata-complete="false"
          version="5.0">
-
-    <context-param>
-        <param-name>url</param-name>
-        <param-value>https://nhnacademy.com/</param-value>
-    </context-param>
-
-    <context-param>
-        <param-name>counterFileName</param-name>
-        <param-value>counter.dat</param-value>
-    </context-param>
-
     <servlet>
         <servlet-name>helloServlet</servlet-name>
         <servlet-class>com.nhnacademy.hello.HelloServlet</servlet-class>
@@ -110,24 +99,6 @@
     </servlet-mapping>
 
     <servlet>
-        <servlet-name>loginServlet</servlet-name>
-        <servlet-class>com.nhnacademy.hello.LoginServlet</servlet-class>
-        <init-param>
-            <param-name>id</param-name>
-            <param-value>admin</param-value>
-        </init-param>
-        <init-param>
-            <param-name>password</param-name>
-            <param-value>1234</param-value>
-        </init-param>
-    </servlet>
-
-    <servlet-mapping>
-        <servlet-name>loginServlet</servlet-name>
-        <url-pattern>/login</url-pattern>
-    </servlet-mapping>
-
-    <servlet>
         <servlet-name>logoutServlet</servlet-name>
         <servlet-class>com.nhnacademy.hello.LogoutServlet</servlet-class>
     </servlet>
@@ -136,41 +107,24 @@
         <servlet-name>logoutServlet</servlet-name>
         <url-pattern>/logout</url-pattern>
     </servlet-mapping>
-
+    
     <filter>
-        <filter-name>characterEncodingFilter</filter-name>
-        <filter-class>com.nhnacademy.filter.CharacterEncodingFilter</filter-class>
+        <filter-name>loginCheckFilter</filter-name>
+        <filter-class>com.nhnacademy.filter.LoginCheckFilter</filter-class>
         <init-param>
-            <param-name>encoding</param-name>
-            <param-value>UTF-8</param-value>
+            <param-name>exclude-urls</param-name>
+            <param-value>
+                /login
+                /logout
+                /login.html
+            </param-value>
         </init-param>
     </filter>
+
     <filter-mapping>
-        <filter-name>characterEncodingFilter</filter-name>
+        <filter-name>loginCheckFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
-    
-<!--    <filter>-->
-<!--        <filter-name>loginCheckFilter</filter-name>-->
-<!--        <filter-class>com.nhnacademy.filter.LoginCheckFilter</filter-class>-->
-<!--        <init-param>-->
-<!--            <param-name>exclude-urls</param-name>-->
-<!--            <param-value>-->
-<!--                /login-->
-<!--                /logout-->
-<!--                /login.html-->
-<!--            </param-value>-->
-<!--        </init-param>-->
-<!--    </filter>-->
-
-<!--    <filter-mapping>-->
-<!--        <filter-name>loginCheckFilter</filter-name>-->
-<!--        <url-pattern>/*</url-pattern>-->
-<!--    </filter-mapping>-->
-    
-    <listener>
-        <listener-class>com.nhnacademy.CounterListener</listener-class>
-    </listener>
 
     <filter>
         <filter-name>counterFilter</filter-name>
@@ -180,14 +134,4 @@
         <filter-name>counterFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
-    
-    <servlet>
-        <servlet-name>fileUploadServlet</servlet-name>
-        <servlet-class>com.nhnacademy.hello.FileUploadServlet</servlet-class>
-    </servlet>
-    
-    <servlet-mapping>
-        <servlet-name>fileUploadServlet</servlet-name>
-        <url-pattern>/file/fileUpload</url-pattern>
-    </servlet-mapping>
 </web-app>
