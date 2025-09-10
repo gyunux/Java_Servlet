@@ -12,10 +12,11 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class LoginCheckFilter implements Filter {
     private final List<String> excludeUrls = new ArrayList<>();
-
+    private final Logger log = Logger.getLogger(LoginCheckFilter.class.getName());
     @Override
     public void init(FilterConfig filterConfig)throws ServletException {
         String[] excludeUrlsArr = filterConfig.getInitParameter("exclude-urls").split("\n");
@@ -29,13 +30,16 @@ public class LoginCheckFilter implements Filter {
             throws IOException, ServletException {
         String reqUri = ((HttpServletRequest) req).getRequestURI();
         for(String str : excludeUrls){
-            if(str.equals(reqUri)){
+            if(str.contains(reqUri)){
+                filterChain.doFilter(req,resp);
                 return;
             }
         }
         HttpSession session = ((HttpServletRequest) req).getSession(false);
         if(session == null){
             ((HttpServletResponse) resp).sendRedirect("/login.html");
+            log.warning("Redirect!");
+            return;
         }
         filterChain.doFilter(req,resp);
     }
